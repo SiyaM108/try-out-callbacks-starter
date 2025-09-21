@@ -16,8 +16,14 @@ let result2 = myMap(['run', 'Forrest'], function (el) {
 console.log(result2);   // [ 'RUN!', 'FORREST!' ]
 *******************************************************************************/
 
-let myMap = function() {
+let myMap = function(array, callback) {
+    let mappedArray = [];
 
+    for (let i = 0; i < array.length; i++) {
+        let element = array[i];
+        mappedArray.push(callback(element));
+    }
+    return mappedArray;
 };
 
 
