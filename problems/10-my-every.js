@@ -21,7 +21,13 @@ console.log(myEvery(['book', 'door'], hasO));           // true
 console.log(myEvery(['book', 'door', 'pen'], hasO));    // false
 *******************************************************************************/
 
-let myEvery = function() {
+let myEvery = function(array, callback) {
+    for (let i = 0; i < array.length; i++) {
+        if(callback(array[i]) === false) {
+            return false;
+        }
+    }
+    return true;
 
 };
 
