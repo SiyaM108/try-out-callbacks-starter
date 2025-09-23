@@ -27,8 +27,16 @@ console.log(result4); // true
 
 *******************************************************************************/
 
-let exactly = function() {
+let exactly = function(array, number, callback ) {
+    let counter = 0;
 
+    for(let index = 0; index < array.length; index++) {
+        let element = array[index];
+        if(callback(element)) {
+            counter++;
+        }
+    }
+    return number === counter;
 };
 
 
