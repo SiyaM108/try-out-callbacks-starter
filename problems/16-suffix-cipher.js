@@ -31,7 +31,21 @@ console.log(suffixCipher('incremental progress is very instrumental', cipher2));
 // INCREMENTAL progressth isth very INSTRUMENTAL
 *******************************************************************************/
 
-let suffixCipher = function() {
+let suffixCipher = function(sentence, obj) {
+    let words = sentence.split(" ");
+    let newWords = [];
+
+    for (let word of words) {
+        let newWord = word;
+        for (let suffix in obj) {
+            if (word.endsWith(suffix)) {
+                newWord = obj[suffix](word);
+            }
+        }
+        newWords.push(newWord);
+    }
+
+    return newWords.join(" ");
 
 };
 
