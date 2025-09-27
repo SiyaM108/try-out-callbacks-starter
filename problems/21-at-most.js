@@ -22,8 +22,16 @@ console.log(atMost(['boat', 'arc', 'cat', 'car', 'academy'], 1, startsWithA));  
 
 *******************************************************************************/
 
-let atMost = function() {
+let atMost = function(array, max, callback) {
+    let trueCount = 0;
 
+    for (let i = 0; i < array.length; i++) {
+        if (callback(array[i])) {
+            trueCount++;
+        }
+    }
+
+    return trueCount <= max;
 };
 
 
